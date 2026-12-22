@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -8,75 +9,89 @@
 
 <style>
 :root{
---bg:#080b12;--panel:#101725;--panel2:#151f30;
---blue:#087de5;--cyan:#00d5ff;--red:#ff4055;
---text:#f3f6fc;--muted:#91a0b5;--border:#263449;
---green:#20d69a;
+ --bg:#080b12;
+ --panel:#101725;
+ --panel2:#151f30;
+ --cyan:#00d5ff;
+ --text:#f3f6fc;
+ --muted:#91a0b5;
+ --border:#263449;
+ --green:#20d69a;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);
-font-family:Arial,Helvetica,sans-serif}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,Helvetica,sans-serif
+}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
 
 #auth{
-min-height:100vh;display:flex;align-items:center;
-justify-content:center;padding:20px;
-background:radial-gradient(ellipse at top,#122d4b,#080b12 68%)
+ min-height:100vh;display:flex;align-items:center;
+ justify-content:center;padding:20px;
+ background:radial-gradient(ellipse at top,#122d4b,#080b12 68%)
 }
 .auth-card{
-width:100%;max-width:410px;background:#101725;
-border:1px solid #293c55;border-radius:22px;
-padding:30px;box-shadow:0 20px 60px #0009
+ width:100%;max-width:410px;background:#101725;
+ border:1px solid #293c55;border-radius:22px;
+ padding:30px;box-shadow:0 20px 60px #0009
 }
 .logo{text-align:center;font-size:30px;font-weight:900;letter-spacing:2px}
 .logo span{color:var(--cyan)}
-.subtitle{text-align:center;color:var(--muted);
-font-size:12px;letter-spacing:3px;margin:9px 0 28px}
+.subtitle{
+ text-align:center;color:var(--muted);font-size:12px;
+ letter-spacing:3px;margin:9px 0 28px
+}
 .auth-card h2{text-align:center;font-size:21px;margin-bottom:22px}
 .field{
-width:100%;padding:14px;margin:8px 0;
-background:#080f1b;color:white;border:1px solid #2b3c53;
-border-radius:10px;outline:none
+ width:100%;padding:14px;margin:8px 0;
+ background:#080f1b;color:white;border:1px solid #2b3c53;
+ border-radius:10px;outline:none
 }
 .field:focus{border-color:var(--cyan)}
 .primary{
-width:100%;border:0;border-radius:10px;padding:14px;
-color:white;font-weight:bold;
-background:linear-gradient(100deg,#087de5,#00c7ed);
-margin-top:12px
+ width:100%;border:0;border-radius:10px;padding:14px;
+ color:white;font-weight:bold;
+ background:linear-gradient(100deg,#087de5,#00c7ed);
+ margin-top:12px
 }
 .secondary{
-width:100%;border:1px solid #34445c;background:transparent;
-color:white;padding:13px;border-radius:10px;margin-top:10px
+ width:100%;border:1px solid #34445c;background:transparent;
+ color:white;padding:13px;border-radius:10px;margin-top:10px
 }
-.message{color:#ffad61;text-align:center;font-size:13px;
-line-height:1.5;margin-top:12px;overflow-wrap:anywhere}
-
+.message{
+ color:#ffad61;text-align:center;font-size:13px;
+ line-height:1.5;margin-top:12px;overflow-wrap:anywhere
+}
 .topbar{
-height:66px;background:#0c1320;border-bottom:1px solid var(--border);
-display:flex;align-items:center;justify-content:space-between;
-padding:0 22px;position:sticky;top:0;z-index:5
+ height:66px;background:#0c1320;border-bottom:1px solid var(--border);
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 22px;position:sticky;top:0;z-index:5
 }
 .brand{font-weight:900;letter-spacing:1px;font-size:19px}
 .brand span{color:var(--cyan)}
-.user-info{display:flex;align-items:center;gap:12px;
-color:var(--muted);font-size:12px}
-.logout{background:#281822;border:1px solid #653044;
-color:#ff8090;padding:9px 13px;border-radius:8px}
-
+.user-info{
+ display:flex;align-items:center;gap:12px;
+ color:var(--muted);font-size:12px
+}
+.logout{
+ background:#281822;border:1px solid #653044;
+ color:#ff8090;padding:9px 13px;border-radius:8px
+}
 .layout{display:flex;min-height:calc(100vh - 66px)}
 .sidebar{
-width:235px;background:#0c1320;border-right:1px solid var(--border);
-padding:20px 12px;flex-shrink:0
+ width:235px;background:#0c1320;border-right:1px solid var(--border);
+ padding:20px 12px;flex-shrink:0
 }
-.side-label{font-size:10px;letter-spacing:2px;color:#64748b;
-padding:12px 12px 8px}
+.side-label{
+ font-size:10px;letter-spacing:2px;color:#64748b;
+ padding:12px 12px 8px
+}
 .nav{
-display:flex;align-items:center;gap:12px;width:100%;
-padding:13px 12px;margin:3px 0;border:0;border-radius:9px;
-color:#aebbd0;background:transparent;text-align:left;font-size:13px
+ display:flex;align-items:center;gap:12px;width:100%;
+ padding:13px 12px;margin:3px 0;border:0;border-radius:9px;
+ color:#aebbd0;background:transparent;text-align:left;font-size:13px
 }
 .nav:hover,.nav.active{background:#112b43;color:var(--cyan)}
 .main{padding:28px;width:100%;max-width:1450px;margin:auto;min-width:0}
@@ -85,10 +100,12 @@ color:#aebbd0;background:transparent;text-align:left;font-size:13px
 .welcome{margin-bottom:24px}
 .welcome h1{font-size:25px;margin:0 0 8px}
 .welcome p{color:var(--muted);font-size:13px;margin:0}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.grid{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px
+}
 .stat,.panel{
-background:var(--panel);border:1px solid var(--border);
-border-radius:14px;padding:19px;min-width:0
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:14px;padding:19px;min-width:0
 }
 .stat small{color:var(--muted);font-size:12px}
 .stat strong{display:block;font-size:27px;margin-top:13px}
@@ -98,15 +115,15 @@ border-radius:14px;padding:19px;min-width:0
 .panel p{font-size:13px;color:var(--muted);line-height:1.6}
 .quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .quick{
-background:var(--panel2);border:1px solid var(--border);
-border-radius:12px;padding:18px;text-align:left;color:white
+ background:var(--panel2);border:1px solid var(--border);
+ border-radius:12px;padding:18px;text-align:left;color:white
 }
 .quick b{display:block;margin-bottom:8px}
 .quick span{font-size:12px;color:var(--muted)}
 .notice{
-padding:14px;background:#10273b;border:1px solid #175078;
-border-radius:10px;color:#a8dcff;font-size:12px;
-line-height:1.6;margin-bottom:18px
+ padding:14px;background:#10273b;border:1px solid #175078;
+ border-radius:10px;color:#a8dcff;font-size:12px;
+ line-height:1.6;margin-bottom:18px
 }
 .table-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:12px;min-width:500px}
@@ -114,28 +131,30 @@ th,td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--border)}
 th{color:#8fa1ba}
 td{color:#e1e9f5}
 .action{
-border:1px solid #34506b;background:#14273c;
-color:#7ddcff;padding:8px 11px;border-radius:7px;font-size:11px
+ border:1px solid #34506b;background:#14273c;
+ color:#7ddcff;padding:8px 11px;border-radius:7px;font-size:11px
 }
 @media(max-width:850px){
-.layout{display:block}
-.sidebar{width:100%;display:flex;overflow-x:auto;padding:8px;
-border-right:0;border-bottom:1px solid var(--border)}
-.side-label{display:none}
-.nav{white-space:nowrap;width:auto;flex-shrink:0;padding:11px}
-.main{padding:19px}
-.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.quick-grid{grid-template-columns:1fr}
+ .layout{display:block}
+ .sidebar{
+  width:100%;display:flex;overflow-x:auto;padding:8px;
+  border-right:0;border-bottom:1px solid var(--border)
+ }
+ .side-label{display:none}
+ .nav{white-space:nowrap;width:auto;flex-shrink:0;padding:11px}
+ .main{padding:19px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .quick-grid{grid-template-columns:1fr}
 }
 @media(max-width:430px){
-.topbar{padding:0 12px}
-.brand{font-size:16px}
-.user-info{gap:6px}
-#userEmail{display:none}
-.grid{gap:9px}
-.stat{padding:14px}
-.stat strong{font-size:22px}
-.auth-card{padding:23px}
+ .topbar{padding:0 12px}
+ .brand{font-size:16px}
+ .user-info{gap:6px}
+ #userEmail{display:none}
+ .grid{gap:9px}
+ .stat{padding:14px}
+ .stat strong{font-size:22px}
+ .auth-card{padding:23px}
 }
 </style>
 </head>
@@ -143,201 +162,201 @@ border-right:0;border-bottom:1px solid var(--border)}
 <body>
 
 <section id="auth">
-<div class="auth-card">
-<div class="logo">TK <span>COMPANY</span></div>
-<div class="subtitle">CONVITES PRO</div>
+ <div class="auth-card">
+  <div class="logo">TK <span>COMPANY</span></div>
+  <div class="subtitle">CONVITES PRO</div>
 
-<div id="loginBox">
-<h2>Acesse sua conta</h2>
-<input id="email" class="field" type="email"
-placeholder="Seu e-mail" autocomplete="email">
-<input id="password" class="field" type="password"
-placeholder="Sua senha" autocomplete="current-password">
-<button class="primary" id="loginBtn">ENTRAR</button>
-<button class="secondary" id="showRegister">CRIAR CONTA</button>
-</div>
+  <div id="loginBox">
+   <h2>Acesse sua conta</h2>
+   <input id="email" class="field" type="email"
+    placeholder="Seu e-mail" autocomplete="username">
+   <input id="password" class="field" type="password"
+    placeholder="Sua senha" autocomplete="current-password">
+   <button class="primary" id="loginBtn">ENTRAR</button>
+   <button class="secondary" id="showRegister">CRIAR CONTA</button>
+  </div>
 
-<div id="registerBox" class="hidden">
-<h2>Criar minha conta</h2>
-<input id="newEmail" class="field" type="email"
-placeholder="Seu e-mail" autocomplete="email">
-<input id="newPassword" class="field" type="password"
-placeholder="Crie uma senha (mínimo 6 caracteres)"
-autocomplete="new-password">
-<button class="primary" id="registerBtn">CADASTRAR</button>
-<button class="secondary" id="showLogin">VOLTAR AO LOGIN</button>
-</div>
+  <div id="registerBox" class="hidden">
+   <h2>Criar minha conta</h2>
+   <input id="newEmail" class="field" type="email"
+    placeholder="Seu e-mail" autocomplete="email">
+   <input id="newPassword" class="field" type="password"
+    placeholder="Crie uma senha (mínimo 6 caracteres)"
+    autocomplete="new-password">
+   <button class="primary" id="registerBtn">CADASTRAR</button>
+   <button class="secondary" id="showLogin">VOLTAR AO LOGIN</button>
+  </div>
 
-<div class="message" id="authMessage"></div>
-</div>
+  <div class="message" id="authMessage"></div>
+ </div>
 </section>
 
 <section id="app" class="hidden">
-<header class="topbar">
-<div class="brand">TK <span>CONVITES PRO</span></div>
-<div class="user-info">
-<span id="userEmail"></span>
-<button class="logout" id="logoutBtn">Sair</button>
-</div>
-</header>
+ <header class="topbar">
+  <div class="brand">TK <span>CONVITES PRO</span></div>
+  <div class="user-info">
+   <span id="userEmail"></span>
+   <button class="logout" id="logoutBtn">Sair</button>
+  </div>
+ </header>
 
-<div class="layout">
-<aside class="sidebar">
-<div class="side-label">MENU PRINCIPAL</div>
-<button class="nav active" data-page="dashboard">⌂ Visão geral</button>
-<button class="nav admin-only hidden" data-page="clients">♙ Clientes</button>
-<button class="nav admin-only hidden" data-page="licenses">♧ Licenças</button>
-<button class="nav" data-page="contacts">▤ Contatos</button>
-<button class="nav" data-page="groups">◉ Grupos</button>
-<button class="nav" data-page="campaigns">➤ Campanhas</button>
-<button class="nav" data-page="reports">▥ Relatórios</button>
-<button class="nav admin-only hidden" data-page="settings">⚙ Administração</button>
-</aside>
+ <div class="layout">
+  <aside class="sidebar">
+   <div class="side-label">MENU PRINCIPAL</div>
+   <button class="nav active" data-page="dashboard">⌂ Visão geral</button>
+   <button class="nav admin-only hidden" data-page="clients">♙ Clientes</button>
+   <button class="nav admin-only hidden" data-page="licenses">♧ Licenças</button>
+   <button class="nav" data-page="contacts">▤ Contatos</button>
+   <button class="nav" data-page="groups">◉ Grupos</button>
+   <button class="nav" data-page="campaigns">➤ Campanhas</button>
+   <button class="nav" data-page="reports">▥ Relatórios</button>
+   <button class="nav admin-only hidden" data-page="settings">⚙ Administração</button>
+  </aside>
 
-<main class="main">
+  <main class="main">
 
-<section class="page active" id="page-dashboard">
-<div class="welcome">
-<h1 id="welcomeTitle">Bem-vindo!</h1>
-<p>Seu espaço de gerenciamento TK CONVITES PRO.</p>
-</div>
+   <section class="page active" id="page-dashboard">
+    <div class="welcome">
+     <h1 id="welcomeTitle">Bem-vindo!</h1>
+     <p>Seu espaço de gerenciamento TK CONVITES PRO.</p>
+    </div>
 
-<div class="notice" id="adminNotice">
-Ambiente inicial: os indicadores são demonstrativos.
-As funções ainda não estão conectadas ao banco de dados.
-</div>
+    <div class="notice" id="adminNotice">
+     Ambiente inicial: os indicadores são demonstrativos.
+     As funções ainda não estão conectadas ao banco de dados.
+    </div>
 
-<div class="grid">
-<div class="stat"><small>Contatos cadastrados</small><strong>0</strong><div class="hint">Painel inicial</div></div>
-<div class="stat"><small>Grupos cadastrados</small><strong>0</strong><div class="hint">Painel inicial</div></div>
-<div class="stat"><small>Campanhas</small><strong>0</strong><div class="hint">Painel inicial</div></div>
-<div class="stat"><small>Licença</small><strong id="licenseStatus" style="font-size:19px">Em análise</strong><div class="hint">Consulte a administração</div></div>
-</div>
+    <div class="grid">
+     <div class="stat"><small>Contatos cadastrados</small><strong>0</strong><div class="hint">Painel inicial</div></div>
+     <div class="stat"><small>Grupos cadastrados</small><strong>0</strong><div class="hint">Painel inicial</div></div>
+     <div class="stat"><small>Campanhas</small><strong>0</strong><div class="hint">Painel inicial</div></div>
+     <div class="stat"><small>Licença</small><strong id="licenseStatus" style="font-size:19px">Em análise</strong><div class="hint">Consulte a administração</div></div>
+    </div>
 
-<h2 class="section-title">Acesso rápido</h2>
-<div class="quick-grid">
-<button class="quick" data-goto="contacts"><b>▤ Meus contatos</b><span>Organize sua lista de contatos.</span></button>
-<button class="quick" data-goto="groups"><b>◉ Meus grupos</b><span>Organize seus grupos.</span></button>
-<button class="quick" data-goto="campaigns"><b>➤ Campanhas</b><span>Gerencie suas campanhas.</span></button>
-</div>
-</section>
+    <h2 class="section-title">Acesso rápido</h2>
+    <div class="quick-grid">
+     <button class="quick" data-goto="contacts"><b>▤ Meus contatos</b><span>Organize sua lista de contatos.</span></button>
+     <button class="quick" data-goto="groups"><b>◉ Meus grupos</b><span>Organize seus grupos.</span></button>
+     <button class="quick" data-goto="campaigns"><b>➤ Campanhas</b><span>Gerencie suas campanhas.</span></button>
+    </div>
+   </section>
 
-<section class="page" id="page-clients">
-<div class="welcome"><h1>Clientes</h1><p>Gerenciamento de clientes.</p></div>
-<div class="notice">Área visual de demonstração. O cadastro ainda não grava dados no Firebase.</div>
-<div class="panel">
-<h3>Cadastrar cliente</h3>
-<input class="field" placeholder="Nome do cliente" disabled>
-<input class="field" placeholder="E-mail do cliente" disabled>
-<button class="primary" disabled>CADASTRAR CLIENTE</button>
-</div>
-<h2 class="section-title">Lista de clientes</h2>
-<div class="panel table-wrap">
-<table>
-<thead><tr><th>Cliente</th><th>E-mail</th><th>Licença</th><th>Status</th></tr></thead>
-<tbody><tr><td>Nenhum registro</td><td>—</td><td>—</td><td>—</td></tr></tbody>
-</table>
-</div>
-</section>
+   <section class="page" id="page-clients">
+    <div class="welcome"><h1>Clientes</h1><p>Gerenciamento de clientes.</p></div>
+    <div class="notice">Área visual de demonstração. O cadastro ainda não grava dados no Firebase.</div>
+    <div class="panel">
+     <h3>Cadastrar cliente</h3>
+     <input class="field" placeholder="Nome do cliente" disabled>
+     <input class="field" placeholder="E-mail do cliente" disabled>
+     <button class="primary" disabled>CADASTRAR CLIENTE</button>
+    </div>
+    <h2 class="section-title">Lista de clientes</h2>
+    <div class="panel table-wrap">
+     <table>
+      <thead><tr><th>Cliente</th><th>E-mail</th><th>Licença</th><th>Status</th></tr></thead>
+      <tbody><tr><td>Nenhum registro</td><td>—</td><td>—</td><td>—</td></tr></tbody>
+     </table>
+    </div>
+   </section>
 
-<section class="page" id="page-licenses">
-<div class="welcome"><h1>Licenças</h1><p>Controle de planos e vencimentos.</p></div>
-<div class="notice">As opções são demonstrativas. Nenhuma licença será ativada ou bloqueada nesta versão.</div>
-<div class="grid">
-<div class="stat"><small>Plano mensal</small><strong>30 dias</strong></div>
-<div class="stat"><small>Plano vitalício</small><strong>Vitalício</strong></div>
-<div class="stat"><small>Licenças ativas</small><strong>0</strong></div>
-<div class="stat"><small>Licenças vencidas</small><strong>0</strong></div>
-</div>
-<h2 class="section-title">Ativação de licença</h2>
-<div class="panel">
-<input class="field" placeholder="E-mail do cliente" disabled>
-<select class="field" disabled>
-<option>Selecione o plano</option>
-<option>Mensal</option>
-<option>Vitalício</option>
-</select>
-<button class="primary" disabled>ATIVAR LICENÇA</button>
-</div>
-</section>
+   <section class="page" id="page-licenses">
+    <div class="welcome"><h1>Licenças</h1><p>Controle de planos e vencimentos.</p></div>
+    <div class="notice">As opções são demonstrativas. Nenhuma licença será ativada ou bloqueada nesta versão.</div>
+    <div class="grid">
+     <div class="stat"><small>Plano mensal</small><strong>30 dias</strong></div>
+     <div class="stat"><small>Plano vitalício</small><strong>Vitalício</strong></div>
+     <div class="stat"><small>Licenças ativas</small><strong>0</strong></div>
+     <div class="stat"><small>Licenças vencidas</small><strong>0</strong></div>
+    </div>
+    <h2 class="section-title">Ativação de licença</h2>
+    <div class="panel">
+     <input class="field" placeholder="E-mail do cliente" disabled>
+     <select class="field" disabled>
+      <option>Selecione o plano</option>
+      <option>Mensal</option>
+      <option>Vitalício</option>
+     </select>
+     <button class="primary" disabled>ATIVAR LICENÇA</button>
+    </div>
+   </section>
 
-<section class="page" id="page-contacts">
-<div class="welcome"><h1>Contatos</h1><p>Organização dos seus contatos.</p></div>
-<div class="notice">A estrutura visual está pronta. A importação, edição e armazenamento serão implementados na próxima etapa.</div>
-<div class="panel">
-<h3>Minha lista de contatos</h3>
-<button class="action" disabled>Adicionar contato</button>
-<button class="action" disabled>Importar lista</button>
-<p>Nenhum contato cadastrado.</p>
-</div>
-</section>
+   <section class="page" id="page-contacts">
+    <div class="welcome"><h1>Contatos</h1><p>Organização dos seus contatos.</p></div>
+    <div class="notice">A estrutura visual está pronta. A importação, edição e armazenamento serão implementados na próxima etapa.</div>
+    <div class="panel">
+     <h3>Minha lista de contatos</h3>
+     <button class="action" disabled>Adicionar contato</button>
+     <button class="action" disabled>Importar lista</button>
+     <p>Nenhum contato cadastrado.</p>
+    </div>
+   </section>
 
-<section class="page" id="page-groups">
-<div class="welcome"><h1>Grupos</h1><p>Organize e acompanhe seus grupos.</p></div>
-<div class="notice">Área preparada para cadastro e organização de grupos.</div>
-<div class="panel">
-<h3>Meus grupos</h3>
-<p>Nenhum grupo cadastrado.</p>
-<button class="action" disabled>Adicionar grupo</button>
-</div>
-</section>
+   <section class="page" id="page-groups">
+    <div class="welcome"><h1>Grupos</h1><p>Organize e acompanhe seus grupos.</p></div>
+    <div class="notice">Área preparada para cadastro e organização de grupos.</div>
+    <div class="panel">
+     <h3>Meus grupos</h3>
+     <p>Nenhum grupo cadastrado.</p>
+     <button class="action" disabled>Adicionar grupo</button>
+    </div>
+   </section>
 
-<section class="page" id="page-campaigns">
-<div class="welcome"><h1>Campanhas</h1><p>Gerencie suas campanhas de comunicação.</p></div>
-<div class="notice">As campanhas ainda não enviam mensagens. A integração será feita respeitando o consentimento dos contatos e as políticas da plataforma utilizada.</div>
-<div class="panel">
-<h3>Nova campanha</h3>
-<input class="field" placeholder="Nome da campanha" disabled>
-<textarea class="field" rows="4" placeholder="Mensagem da campanha" disabled></textarea>
-<button class="primary" disabled>CRIAR CAMPANHA</button>
-</div>
-</section>
+   <section class="page" id="page-campaigns">
+    <div class="welcome"><h1>Campanhas</h1><p>Gerencie suas campanhas de comunicação.</p></div>
+    <div class="notice">As campanhas ainda não enviam mensagens. A integração respeitará o consentimento dos contatos e as políticas da plataforma utilizada.</div>
+    <div class="panel">
+     <h3>Nova campanha</h3>
+     <input class="field" placeholder="Nome da campanha" disabled>
+     <textarea class="field" rows="4" placeholder="Mensagem da campanha" disabled></textarea>
+     <button class="primary" disabled>CRIAR CAMPANHA</button>
+    </div>
+   </section>
 
-<section class="page" id="page-reports">
-<div class="welcome"><h1>Relatórios</h1><p>Acompanhamento de resultados.</p></div>
-<div class="notice">Os relatórios serão baseados em eventos reais registrados pelo sistema. Cliques não serão contabilizados como entradas em grupos.</div>
-<div class="grid">
-<div class="stat"><small>Mensagens confirmadas</small><strong>0</strong></div>
-<div class="stat"><small>Cliques rastreados</small><strong>0</strong></div>
-<div class="stat"><small>Entradas confirmadas</small><strong>0</strong></div>
-<div class="stat"><small>Campanhas concluídas</small><strong>0</strong></div>
-</div>
-</section>
+   <section class="page" id="page-reports">
+    <div class="welcome"><h1>Relatórios</h1><p>Acompanhamento de resultados.</p></div>
+    <div class="notice">Os relatórios serão baseados em eventos reais registrados pelo sistema. Cliques não serão contabilizados como entradas em grupos.</div>
+    <div class="grid">
+     <div class="stat"><small>Mensagens confirmadas</small><strong>0</strong></div>
+     <div class="stat"><small>Cliques rastreados</small><strong>0</strong></div>
+     <div class="stat"><small>Entradas confirmadas</small><strong>0</strong></div>
+     <div class="stat"><small>Campanhas concluídas</small><strong>0</strong></div>
+    </div>
+   </section>
 
-<section class="page" id="page-settings">
-<div class="welcome"><h1>Administração</h1><p>Informações administrativas.</p></div>
-<div class="notice">
-Esta é uma demonstração visual. A autorização administrativa segura precisa ser configurada nas regras do Firebase antes de liberar operações reais.
-</div>
-<div class="panel">
-<h3>Conta reconhecida nesta versão</h3>
-<p id="adminAccount"></p>
-<p>Funções administrativas reais: aguardando implementação segura.</p>
-</div>
-</section>
+   <section class="page" id="page-settings">
+    <div class="welcome"><h1>Administração</h1><p>Informações administrativas.</p></div>
+    <div class="notice">
+     Esta é uma demonstração visual. A autorização administrativa segura precisa ser configurada nas regras do Firebase antes de liberar operações reais.
+    </div>
+    <div class="panel">
+     <h3>Conta reconhecida nesta versão</h3>
+     <p id="adminAccount"></p>
+     <p>Funções administrativas reais: aguardando implementação segura.</p>
+    </div>
+   </section>
 
-</main>
-</div>
+  </main>
+ </div>
 </section>
 
 <script type="module">
 import { initializeApp }
-from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+ from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
 
 import {
-getAuth,
-onAuthStateChanged,
-signInWithEmailAndPassword,
-createUserWithEmailAndPassword,
-signOut
+ getAuth,
+ onAuthStateChanged,
+ signInWithEmailAndPassword,
+ createUserWithEmailAndPassword,
+ signOut
 } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
-/* CONFIGURAÇÃO DO FIREBASE */
+/* CONFIGURAÇÃO CONFERIDA COM OS DADOS DO PROJETO */
 const firebaseConfig = {
-  apiKey: "AIzaSyDkpjVC_NN6hSsakz5kDYrSOwCA2oPMcE",
-  authDomain: "tkbot-d91db.firebaseapp.com",
-  projectId: "tkbot-d91db",
-  appId: "1:636885931448:web:ea0884ab1d6674e5a4ab4d"
+ apiKey: "AIzaSyDkpjVC_NN6hSsakz5kDYrSOwCA2oPMcE",
+ authDomain: "tkbot-d91db.firebaseapp.com",
+ projectId: "tkbot-d91db",
+ appId: "1:636885931448:web:ea0884ab1d6674e5a4ab4d"
 };
 
 /* UID DA CONTA ADMINISTRADORA */
@@ -351,152 +370,153 @@ const appScreen = document.getElementById("app");
 const authMessage = document.getElementById("authMessage");
 
 function showMessage(text){
-  authMessage.textContent = text;
+ authMessage.textContent = text;
+}
+
+function traduzirErro(code){
+ const erros = {
+  "auth/invalid-email":"E-mail inválido.",
+  "auth/user-not-found":"Conta não encontrada.",
+  "auth/wrong-password":"Senha incorreta.",
+  "auth/invalid-credential":"E-mail ou senha incorretos.",
+  "auth/email-already-in-use":"Este e-mail já possui cadastro.",
+  "auth/weak-password":"A senha é muito fraca.",
+  "auth/too-many-requests":"Muitas tentativas. Aguarde e tente novamente.",
+  "auth/network-request-failed":"Falha na conexão. Verifique sua internet.",
+  "auth/operation-not-allowed":"Login por e-mail e senha não está habilitado no Firebase.",
+  "auth/unauthorized-domain":"Este domínio não está autorizado no Firebase.",
+  "auth/api-key-not-valid.-please-pass-a-valid-api-key.":"A chave da API foi rejeitada pelo Firebase. Confira a chave Web nas configurações do projeto."
+ };
+ return erros[code] || "Não foi possível autenticar. Código: "+code;
 }
 
 document.getElementById("showRegister").addEventListener("click",()=>{
-  document.getElementById("loginBox").classList.add("hidden");
-  document.getElementById("registerBox").classList.remove("hidden");
-  showMessage("");
+ document.getElementById("loginBox").classList.add("hidden");
+ document.getElementById("registerBox").classList.remove("hidden");
+ showMessage("");
 });
 
 document.getElementById("showLogin").addEventListener("click",()=>{
-  document.getElementById("registerBox").classList.add("hidden");
-  document.getElementById("loginBox").classList.remove("hidden");
-  showMessage("");
+ document.getElementById("registerBox").classList.add("hidden");
+ document.getElementById("loginBox").classList.remove("hidden");
+ showMessage("");
 });
 
 document.getElementById("loginBtn").addEventListener("click",async()=>{
-  const email=document.getElementById("email").value.trim();
-  const password=document.getElementById("password").value;
+ const email = document.getElementById("email").value.trim();
+ const password = document.getElementById("password").value;
 
-  if(!email||!password){
-    showMessage("Preencha seu e-mail e sua senha.");
-    return;
-  }
+ if(!email || !password){
+  showMessage("Preencha seu e-mail e sua senha.");
+  return;
+ }
 
-  try{
-    showMessage("Verificando acesso...");
-    await signInWithEmailAndPassword(auth,email,password);
-    showMessage("");
-  }catch(error){
-    console.error("Erro Firebase Auth:",error);
-    showMessage("Erro ao entrar: "+traduzirErro(error.code));
-  }
+ try{
+  showMessage("Verificando acesso...");
+  await signInWithEmailAndPassword(auth,email,password);
+  showMessage("");
+ }catch(error){
+  console.error("Firebase Authentication:",error);
+  showMessage("Erro ao entrar: "+traduzirErro(error.code));
+ }
 });
 
 document.getElementById("registerBtn").addEventListener("click",async()=>{
-  const email=document.getElementById("newEmail").value.trim();
-  const password=document.getElementById("newPassword").value;
+ const email = document.getElementById("newEmail").value.trim();
+ const password = document.getElementById("newPassword").value;
 
-  if(!email||!password){
-    showMessage("Preencha todos os campos.");
-    return;
-  }
+ if(!email || !password){
+  showMessage("Preencha todos os campos.");
+  return;
+ }
 
-  if(password.length<6){
-    showMessage("A senha precisa ter pelo menos 6 caracteres.");
-    return;
-  }
+ if(password.length < 6){
+  showMessage("A senha precisa ter pelo menos 6 caracteres.");
+  return;
+ }
 
-  try{
-    showMessage("Criando sua conta...");
-    await createUserWithEmailAndPassword(auth,email,password);
-    showMessage("");
-  }catch(error){
-    console.error("Erro Firebase Auth:",error);
-    showMessage("Erro no cadastro: "+traduzirErro(error.code));
-  }
+ try{
+  showMessage("Criando sua conta...");
+  await createUserWithEmailAndPassword(auth,email,password);
+  showMessage("");
+ }catch(error){
+  console.error("Firebase Authentication:",error);
+  showMessage("Erro no cadastro: "+traduzirErro(error.code));
+ }
 });
 
-function traduzirErro(code){
-  const erros={
-    "auth/invalid-email":"E-mail inválido.",
-    "auth/user-not-found":"Conta não encontrada.",
-    "auth/wrong-password":"Senha incorreta.",
-    "auth/invalid-credential":"E-mail ou senha incorretos.",
-    "auth/email-already-in-use":"Este e-mail já possui cadastro.",
-    "auth/weak-password":"A senha é muito fraca.",
-    "auth/too-many-requests":"Muitas tentativas. Aguarde e tente novamente.",
-    "auth/network-request-failed":"Falha na conexão. Verifique sua internet.",
-    "auth/operation-not-allowed":"Login por e-mail e senha não está habilitado no Firebase.",
-    "auth/unauthorized-domain":"Este domínio não está autorizado no Firebase."
-  };
-  return erros[code]||"Não foi possível autenticar. Código: "+code;
-}
-
 document.getElementById("logoutBtn").addEventListener("click",async()=>{
-  try{
-    await signOut(auth);
-  }catch(error){
-    console.error(error);
-  }
+ try{
+  await signOut(auth);
+ }catch(error){
+  console.error(error);
+ }
 });
 
 function openPage(page){
-  document.querySelectorAll(".page").forEach(el=>{
-    el.classList.remove("active");
-  });
+ document.querySelectorAll(".page").forEach(el=>{
+  el.classList.remove("active");
+ });
 
-  document.querySelectorAll(".nav").forEach(el=>{
-    el.classList.remove("active");
-  });
+ document.querySelectorAll(".nav").forEach(el=>{
+  el.classList.remove("active");
+ });
 
-  const target=document.getElementById("page-"+page);
-  if(target) target.classList.add("active");
+ const target = document.getElementById("page-"+page);
+ if(target) target.classList.add("active");
 
-  const nav=document.querySelector('.nav[data-page="'+page+'"]');
-  if(nav) nav.classList.add("active");
+ const nav = document.querySelector('.nav[data-page="'+page+'"]');
+ if(nav) nav.classList.add("active");
 }
 
 document.querySelectorAll(".nav").forEach(button=>{
-  button.addEventListener("click",()=>{
-    if(button.classList.contains("admin-only") &&
-       auth.currentUser?.uid!==ADMIN_UID){
-      return;
-    }
-    openPage(button.dataset.page);
-  });
+ button.addEventListener("click",()=>{
+  if(button.classList.contains("admin-only") &&
+     auth.currentUser?.uid !== ADMIN_UID){
+   return;
+  }
+  openPage(button.dataset.page);
+ });
 });
 
 document.querySelectorAll("[data-goto]").forEach(button=>{
-  button.addEventListener("click",()=>{
-    openPage(button.dataset.goto);
-  });
+ button.addEventListener("click",()=>{
+  openPage(button.dataset.goto);
+ });
 });
 
 onAuthStateChanged(auth,user=>{
-  if(user){
-    authScreen.classList.add("hidden");
-    appScreen.classList.remove("hidden");
+ if(user){
+  authScreen.classList.add("hidden");
+  appScreen.classList.remove("hidden");
 
-    document.getElementById("userEmail").textContent=
-      user.email||"Conta conectada";
+  document.getElementById("userEmail").textContent =
+   user.email || "Conta conectada";
 
-    document.getElementById("welcomeTitle").textContent=
-      "Olá, "+(user.email?user.email.split("@")[0]:"usuário")+"!";
+  document.getElementById("welcomeTitle").textContent =
+   "Olá, "+(user.email ? user.email.split("@")[0] : "usuário")+"!";
 
-    const isAdmin=user.uid===ADMIN_UID;
+  const isAdmin = user.uid === ADMIN_UID;
 
-    document.querySelectorAll(".admin-only").forEach(el=>{
-      el.classList.toggle("hidden",!isAdmin);
-    });
+  document.querySelectorAll(".admin-only").forEach(el=>{
+   el.classList.toggle("hidden",!isAdmin);
+  });
 
-    document.getElementById("adminNotice").classList.toggle("hidden",!isAdmin);
+  document.getElementById("adminNotice").classList.toggle("hidden",!isAdmin);
 
-    if(isAdmin){
-      document.getElementById("licenseStatus").textContent="Administrador";
-      document.getElementById("adminAccount").textContent=
-        "UID reconhecido: "+user.uid;
-    }else{
-      document.getElementById("licenseStatus").textContent="Em análise";
-    }
-
-    openPage("dashboard");
+  if(isAdmin){
+   document.getElementById("licenseStatus").textContent = "Administrador";
+   document.getElementById("adminAccount").textContent =
+    "UID reconhecido: "+user.uid;
   }else{
-    appScreen.classList.add("hidden");
-    authScreen.classList.remove("hidden");
+   document.getElementById("licenseStatus").textContent = "Em análise";
   }
+
+  openPage("dashboard");
+ }else{
+  appScreen.classList.add("hidden");
+  authScreen.classList.remove("hidden");
+ }
 });
 </script>
 
