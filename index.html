@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -16,6 +17,7 @@
   --muted:#91a0b5;
   --border:#263449;
   --green:#20d69a;
+  --red:#ff7185;
 }
 *{box-sizing:border-box}
 body{
@@ -216,14 +218,13 @@ td{color:#e1e9f5}
         </div>
 
         <div class="notice" id="adminNotice">
-          Painel inicial. Os indicadores são demonstrativos.
-          As funções ainda não estão conectadas ao banco de dados.
+          Painel conectado ao Supabase. As funções de gerenciamento serão liberadas por etapas.
         </div>
 
         <div class="grid">
-          <div class="stat"><small>Contatos cadastrados</small><strong>0</strong><div class="hint">Painel inicial</div></div>
-          <div class="stat"><small>Grupos cadastrados</small><strong>0</strong><div class="hint">Painel inicial</div></div>
-          <div class="stat"><small>Campanhas</small><strong>0</strong><div class="hint">Painel inicial</div></div>
+          <div class="stat"><small>Contatos cadastrados</small><strong id="contactCount">0</strong><div class="hint">Banco de dados</div></div>
+          <div class="stat"><small>Grupos cadastrados</small><strong id="groupCount">0</strong><div class="hint">Banco de dados</div></div>
+          <div class="stat"><small>Campanhas</small><strong id="campaignCount">0</strong><div class="hint">Banco de dados</div></div>
           <div class="stat"><small>Licença</small><strong id="licenseStatus" style="font-size:19px">Em análise</strong><div class="hint">Consulte a administração</div></div>
         </div>
 
@@ -237,96 +238,61 @@ td{color:#e1e9f5}
 
       <section class="page" id="page-clients">
         <div class="welcome"><h1>Clientes</h1><p>Gerenciamento de clientes.</p></div>
-        <div class="notice">Área visual de demonstração. O cadastro ainda não grava dados no Firebase.</div>
-        <div class="panel">
-          <h3>Cadastrar cliente</h3>
-          <input class="field" placeholder="Nome do cliente" disabled>
-          <input class="field" placeholder="E-mail do cliente" disabled>
-          <button class="primary" disabled>CADASTRAR CLIENTE</button>
-        </div>
-        <h2 class="section-title">Lista de clientes</h2>
+        <div class="notice">Área administrativa. O gerenciamento será ativado após os testes de segurança.</div>
         <div class="panel table-wrap">
           <table>
-            <thead><tr><th>Cliente</th><th>E-mail</th><th>Licença</th><th>Status</th></tr></thead>
-            <tbody><tr><td>Nenhum registro</td><td>—</td><td>—</td><td>—</td></tr></tbody>
+            <thead><tr><th>Cliente</th><th>E-mail</th><th>Perfil</th><th>Status</th></tr></thead>
+            <tbody id="clientsTable"><tr><td colspan="4">Carregando...</td></tr></tbody>
           </table>
         </div>
       </section>
 
       <section class="page" id="page-licenses">
         <div class="welcome"><h1>Licenças</h1><p>Controle de planos e vencimentos.</p></div>
-        <div class="notice">As opções são demonstrativas. Nenhuma licença será ativada ou bloqueada nesta versão.</div>
-        <div class="grid">
-          <div class="stat"><small>Plano mensal</small><strong>30 dias</strong></div>
-          <div class="stat"><small>Plano vitalício</small><strong>Vitalício</strong></div>
-          <div class="stat"><small>Licenças ativas</small><strong>0</strong></div>
-          <div class="stat"><small>Licenças vencidas</small><strong>0</strong></div>
-        </div>
-        <h2 class="section-title">Ativação de licença</h2>
-        <div class="panel">
-          <input class="field" placeholder="E-mail do cliente" disabled>
-          <select class="field" disabled>
-            <option>Selecione o plano</option>
-            <option>Mensal</option>
-            <option>Vitalício</option>
-          </select>
-          <button class="primary" disabled>ATIVAR LICENÇA</button>
+        <div class="notice">A gestão de licenças será ativada após a validação do banco.</div>
+        <div class="panel table-wrap">
+          <table>
+            <thead><tr><th>Plano</th><th>Status</th><th>Vencimento</th></tr></thead>
+            <tbody id="licensesTable"><tr><td colspan="3">Carregando...</td></tr></tbody>
+          </table>
         </div>
       </section>
 
       <section class="page" id="page-contacts">
         <div class="welcome"><h1>Contatos</h1><p>Organização dos seus contatos.</p></div>
-        <div class="notice">A estrutura visual está pronta. A importação, edição e armazenamento serão implementados na próxima etapa.</div>
-        <div class="panel">
-          <h3>Minha lista de contatos</h3>
-          <button class="action" disabled>Adicionar contato</button>
-          <button class="action" disabled>Importar lista</button>
-          <p>Nenhum contato cadastrado.</p>
-        </div>
+        <div class="notice">Os contatos serão carregados do banco após a validação das tabelas.</div>
+        <div class="panel"><h3>Minha lista de contatos</h3><p id="contactsInfo">Módulo aguardando integração.</p></div>
       </section>
 
       <section class="page" id="page-groups">
         <div class="welcome"><h1>Grupos</h1><p>Organize e acompanhe seus grupos.</p></div>
-        <div class="notice">Área preparada para cadastro e organização de grupos.</div>
-        <div class="panel">
-          <h3>Meus grupos</h3>
-          <p>Nenhum grupo cadastrado.</p>
-          <button class="action" disabled>Adicionar grupo</button>
-        </div>
+        <div class="notice">Os grupos serão carregados do banco após a validação das tabelas.</div>
+        <div class="panel"><h3>Meus grupos</h3><p id="groupsInfo">Módulo aguardando integração.</p></div>
       </section>
 
       <section class="page" id="page-campaigns">
         <div class="welcome"><h1>Campanhas</h1><p>Gerencie suas campanhas de comunicação.</p></div>
-        <div class="notice">As campanhas ainda não enviam mensagens. A integração respeitará o consentimento dos contatos e as políticas da plataforma utilizada.</div>
-        <div class="panel">
-          <h3>Nova campanha</h3>
-          <input class="field" placeholder="Nome da campanha" disabled>
-          <textarea class="field" rows="4" placeholder="Mensagem da campanha" disabled></textarea>
-          <button class="primary" disabled>CRIAR CAMPANHA</button>
-        </div>
+        <div class="notice">O envio de mensagens ainda não está habilitado.</div>
+        <div class="panel"><h3>Minhas campanhas</h3><p id="campaignsInfo">Módulo aguardando integração.</p></div>
       </section>
 
       <section class="page" id="page-reports">
         <div class="welcome"><h1>Relatórios</h1><p>Acompanhamento de resultados.</p></div>
         <div class="notice">Os relatórios serão baseados em eventos reais registrados pelo sistema.</div>
         <div class="grid">
-          <div class="stat"><small>Mensagens confirmadas</small><strong>0</strong></div>
-          <div class="stat"><small>Cliques rastreados</small><strong>0</strong></div>
-          <div class="stat"><small>Entradas confirmadas</small><strong>0</strong></div>
-          <div class="stat"><small>Campanhas concluídas</small><strong>0</strong></div>
+          <div class="stat"><small>Contatos</small><strong id="reportContacts">0</strong></div>
+          <div class="stat"><small>Grupos</small><strong id="reportGroups">0</strong></div>
+          <div class="stat"><small>Campanhas</small><strong id="reportCampaigns">0</strong></div>
+          <div class="stat"><small>Licenças</small><strong id="reportLicenses">0</strong></div>
         </div>
       </section>
 
       <section class="page" id="page-settings">
         <div class="welcome"><h1>Administração</h1><p>Informações administrativas.</p></div>
-        <div class="notice">
-          Esta é uma demonstração visual. A autorização administrativa segura
-          precisa ser configurada no Firebase antes de liberar operações reais.
-        </div>
         <div class="panel">
-          <h3>Conta reconhecida nesta versão</h3>
+          <h3>Conta administradora</h3>
           <p id="adminAccount"></p>
-          <p>Funções administrativas reais: aguardando implementação segura.</p>
+          <p>Autorização administrativa verificada pelo perfil armazenado no Supabase.</p>
         </div>
       </section>
 
@@ -335,87 +301,155 @@ td{color:#e1e9f5}
 </section>
 
 <script type="module">
-import { initializeApp }
-  from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-import {
-  getAuth,
-  onAuthStateChanged,
-  signInWithEmailAndPassword,
-  createUserWithEmailAndPassword,
-  signOut
-} from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+/* CONEXÃO DO SUPABASE */
+const SUPABASE_URL = "https://mbydpbjubsqgibbczbjd.supabase.co";
+const SUPABASE_KEY = "sb_publishable_WqHne6KkwjmNCTiS_eOA-Q_gt622z0p";
 
-/* CONFIGURAÇÃO WEB DO FIREBASE */
-const firebaseConfig = {
-  apiKey: "AIzaSyDkpjVC_NNj6hSsakz5kDYrSOwCA2oPMcE",
-  authDomain: "tkbot-d91db.firebaseapp.com",
-  databaseURL: "https://tkbot-d91db-default-rtdb.firebaseio.com",
-  projectId: "tkbot-d91db",
-  storageBucket: "tkbot-d91db.firebasestorage.app",
-  messagingSenderId: "636885931448",
-  appId: "1:636885931448:web:ea0884ab1d6674e5a4ab4d"
-};
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
-/* UID DA CONTA ADMINISTRADORA — NÃO É API KEY */
-const ADMIN_UID = "r9LH2wtxFoWOhTplT50NDq1Up9A3";
-
-/* INICIALIZAÇÃO */
-const firebaseApp = initializeApp(firebaseConfig);
-const auth = getAuth(firebaseApp);
-
-/* ELEMENTOS */
 const authScreen = document.getElementById("auth");
 const appScreen = document.getElementById("app");
 const authMessage = document.getElementById("authMessage");
 const loginBtn = document.getElementById("loginBtn");
 const registerBtn = document.getElementById("registerBtn");
 
-function showMessage(message){
-  authMessage.textContent = message;
+let currentUser = null;
+let currentProfile = null;
+let handlingSession = false;
+
+function showMessage(message) {
+  authMessage.textContent = message || "";
 }
 
-function traduzirErro(error){
-  const code = error.code || "erro-desconhecido";
-
-  const erros = {
-    "auth/invalid-email":"O formato do e-mail é inválido.",
-    "auth/user-not-found":"Conta não encontrada.",
-    "auth/wrong-password":"Senha incorreta.",
-    "auth/invalid-credential":"E-mail ou senha incorretos.",
-    "auth/email-already-in-use":"Este e-mail já possui cadastro.",
-    "auth/weak-password":"A senha precisa ter pelo menos 6 caracteres.",
-    "auth/too-many-requests":"Muitas tentativas. Aguarde e tente novamente.",
-    "auth/network-request-failed":"Falha na conexão. Verifique sua internet.",
-    "auth/operation-not-allowed":"Login por e-mail e senha não está habilitado no Firebase.",
-    "auth/unauthorized-domain":"Este domínio não está autorizado no Firebase.",
-    "auth/api-key-not-valid.-please-pass-a-valid-api-key.":"O Firebase rejeitou a API Key. É necessário verificar a chave e suas restrições no projeto.",
-    "auth/invalid-api-key":"A API Key foi rejeitada pelo Firebase."
-  };
-
-  return (erros[code] || "Não foi possível autenticar.") +
-    " Código: " + code;
+function errorText(error) {
+  console.error("TK CONVITES PRO:", error);
+  return error?.message || "Ocorreu um erro inesperado.";
 }
 
-/* ALTERNÂNCIA ENTRE LOGIN E CADASTRO */
-document.getElementById("showRegister").addEventListener("click",()=>{
+/* ALTERNAR LOGIN E CADASTRO */
+document.getElementById("showRegister").addEventListener("click", () => {
   document.getElementById("loginBox").classList.add("hidden");
   document.getElementById("registerBox").classList.remove("hidden");
   showMessage("");
 });
 
-document.getElementById("showLogin").addEventListener("click",()=>{
+document.getElementById("showLogin").addEventListener("click", () => {
   document.getElementById("registerBox").classList.add("hidden");
   document.getElementById("loginBox").classList.remove("hidden");
   showMessage("");
 });
 
+/* BUSCAR PERFIL DO USUÁRIO */
+async function getProfile(user) {
+  const { data, error } = await supabase
+    .from("profiles")
+    .select("id, full_name, role, status")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  if (error) throw error;
+  if (!data) throw new Error("Perfil não encontrado no banco de dados.");
+
+  return data;
+}
+
+/* CARREGAR INDICADORES */
+async function loadDashboard(user, profile) {
+  const isAdmin = profile.role === "admin";
+
+  const tables = [
+    { table: "contacts", element: "contactCount" },
+    { table: "groups", element: "groupCount" },
+    { table: "campaigns", element: "campaignCount" }
+  ];
+
+  for (const item of tables) {
+    let query = supabase
+      .from(item.table)
+      .select("id", { count: "exact", head: true });
+
+    if (!isAdmin) query = query.eq("user_id", user.id);
+
+    const { count, error } = await query;
+
+    if (!error) {
+      document.getElementById(item.element).textContent = count ?? 0;
+    } else {
+      console.warn("Indicador indisponível:", item.table, error.message);
+    }
+  }
+
+  document.getElementById("reportContacts").textContent =
+    document.getElementById("contactCount").textContent;
+  document.getElementById("reportGroups").textContent =
+    document.getElementById("groupCount").textContent;
+  document.getElementById("reportCampaigns").textContent =
+    document.getElementById("campaignCount").textContent;
+}
+
+/* ABRIR PAINEL */
+async function enterApp(user) {
+  if (handlingSession) return;
+  handlingSession = true;
+
+  try {
+    const profile = await getProfile(user);
+
+    if (profile.status !== "active") {
+      await supabase.auth.signOut();
+      throw new Error("Sua conta está pendente ou bloqueada. Procure a administração.");
+    }
+
+    currentUser = user;
+    currentProfile = profile;
+
+    const isAdmin = profile.role === "admin";
+
+    document.getElementById("userEmail").textContent =
+      user.email || "Conta conectada";
+
+    document.getElementById("welcomeTitle").textContent =
+      "Olá, " + (profile.full_name || user.email?.split("@")[0] || "usuário") + "!";
+
+    document.querySelectorAll(".admin-only").forEach(element => {
+      element.classList.toggle("hidden", !isAdmin);
+    });
+
+    document.getElementById("adminNotice").classList.toggle("hidden", !isAdmin);
+
+    document.getElementById("licenseStatus").textContent =
+      isAdmin ? "Administrador" : "Ativa";
+
+    if (isAdmin) {
+      document.getElementById("adminAccount").textContent =
+        user.email + " — Administrador ativo";
+    }
+
+    authScreen.classList.add("hidden");
+    appScreen.classList.remove("hidden");
+
+    openPage("dashboard");
+    await loadDashboard(user, profile);
+
+  } catch (error) {
+    currentUser = null;
+    currentProfile = null;
+    appScreen.classList.add("hidden");
+    authScreen.classList.remove("hidden");
+    showMessage(errorText(error));
+  } finally {
+    handlingSession = false;
+  }
+}
+
 /* LOGIN */
-loginBtn.addEventListener("click",async()=>{
+loginBtn.addEventListener("click", async () => {
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
 
-  if(!email || !password){
+  if (!email || !password) {
     showMessage("Preencha seu e-mail e sua senha.");
     return;
   }
@@ -423,28 +457,33 @@ loginBtn.addEventListener("click",async()=>{
   loginBtn.disabled = true;
   showMessage("Verificando acesso...");
 
-  try{
-    await signInWithEmailAndPassword(auth,email,password);
-    showMessage("");
-  }catch(error){
-    console.error("Erro completo do Firebase:",error);
-    showMessage(traduzirErro(error));
-  }finally{
+  try {
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) throw error;
+
+    await enterApp(data.user);
+  } catch (error) {
+    showMessage(errorText(error));
+  } finally {
     loginBtn.disabled = false;
   }
 });
 
 /* CADASTRO */
-registerBtn.addEventListener("click",async()=>{
+registerBtn.addEventListener("click", async () => {
   const email = document.getElementById("newEmail").value.trim();
   const password = document.getElementById("newPassword").value;
 
-  if(!email || !password){
+  if (!email || !password) {
     showMessage("Preencha todos os campos.");
     return;
   }
 
-  if(password.length < 6){
+  if (password.length < 6) {
     showMessage("A senha precisa ter pelo menos 6 caracteres.");
     return;
   }
@@ -452,93 +491,94 @@ registerBtn.addEventListener("click",async()=>{
   registerBtn.disabled = true;
   showMessage("Criando sua conta...");
 
-  try{
-    await createUserWithEmailAndPassword(auth,email,password);
-    showMessage("");
-  }catch(error){
-    console.error("Erro completo do Firebase:",error);
-    showMessage(traduzirErro(error));
-  }finally{
+  try {
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password
+    });
+
+    if (error) throw error;
+
+    if (data.user && data.session) {
+      const { error: profileError } = await supabase
+        .from("profiles")
+        .upsert({
+          id: data.user.id,
+          role: "client",
+          status: "pending"
+        }, { onConflict: "id" });
+
+      if (profileError) throw profileError;
+
+      await supabase.auth.signOut();
+      showMessage("Cadastro realizado! Aguarde a liberação da administração.");
+    } else {
+      showMessage("Cadastro iniciado! Verifique seu e-mail para confirmar a conta.");
+    }
+  } catch (error) {
+    showMessage(errorText(error));
+  } finally {
     registerBtn.disabled = false;
   }
 });
 
 /* SAIR */
-document.getElementById("logoutBtn").addEventListener("click",async()=>{
-  try{
-    await signOut(auth);
-  }catch(error){
-    console.error("Erro ao sair:",error);
-  }
+document.getElementById("logoutBtn").addEventListener("click", async () => {
+  const { error } = await supabase.auth.signOut();
+  if (error) showMessage(errorText(error));
 });
 
 /* NAVEGAÇÃO */
-function openPage(page){
-  document.querySelectorAll(".page").forEach(element=>{
+function openPage(page) {
+  document.querySelectorAll(".page").forEach(element => {
     element.classList.remove("active");
   });
 
-  document.querySelectorAll(".nav").forEach(element=>{
+  document.querySelectorAll(".nav").forEach(element => {
     element.classList.remove("active");
   });
 
   const target = document.getElementById("page-" + page);
-  if(target) target.classList.add("active");
+  if (target) target.classList.add("active");
 
   const nav = document.querySelector('.nav[data-page="' + page + '"]');
-  if(nav) nav.classList.add("active");
+  if (nav) nav.classList.add("active");
 }
 
-document.querySelectorAll(".nav").forEach(button=>{
-  button.addEventListener("click",()=>{
-    if(button.classList.contains("admin-only") &&
-       auth.currentUser?.uid !== ADMIN_UID){
-      return;
-    }
+document.querySelectorAll(".nav").forEach(button => {
+  button.addEventListener("click", () => {
+    if (
+      button.classList.contains("admin-only") &&
+      currentProfile?.role !== "admin"
+    ) return;
 
     openPage(button.dataset.page);
   });
 });
 
-document.querySelectorAll("[data-goto]").forEach(button=>{
-  button.addEventListener("click",()=>{
-    openPage(button.dataset.goto);
-  });
+document.querySelectorAll("[data-goto]").forEach(button => {
+  button.addEventListener("click", () => openPage(button.dataset.goto));
 });
 
-/* ESTADO DA AUTENTICAÇÃO */
-onAuthStateChanged(auth,user=>{
-  if(user){
-    authScreen.classList.add("hidden");
-    appScreen.classList.remove("hidden");
-
-    document.getElementById("userEmail").textContent =
-      user.email || "Conta conectada";
-
-    document.getElementById("welcomeTitle").textContent =
-      "Olá, " + (user.email ? user.email.split("@")[0] : "usuário") + "!";
-
-    const isAdmin = user.uid === ADMIN_UID;
-
-    document.querySelectorAll(".admin-only").forEach(element=>{
-      element.classList.toggle("hidden",!isAdmin);
-    });
-
-    document.getElementById("adminNotice")
-      .classList.toggle("hidden",!isAdmin);
-
-    if(isAdmin){
-      document.getElementById("licenseStatus").textContent = "Administrador";
-      document.getElementById("adminAccount").textContent =
-        "UID reconhecido: " + user.uid;
-    }else{
-      document.getElementById("licenseStatus").textContent = "Em análise";
+/* RESTAURAR SESSÃO */
+supabase.auth.onAuthStateChange((event, session) => {
+  if (event === "INITIAL_SESSION" || event === "SIGNED_IN") {
+    if (session?.user) {
+      setTimeout(() => enterApp(session.user), 0);
+    } else {
+      currentUser = null;
+      currentProfile = null;
+      appScreen.classList.add("hidden");
+      authScreen.classList.remove("hidden");
     }
+  }
 
-    openPage("dashboard");
-  }else{
+  if (event === "SIGNED_OUT") {
+    currentUser = null;
+    currentProfile = null;
     appScreen.classList.add("hidden");
     authScreen.classList.remove("hidden");
+    showMessage("");
   }
 });
 </script>
